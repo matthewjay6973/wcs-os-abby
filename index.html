@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WebChatSales OS — Sales & Service While You Sleep</title>
+  <meta name="description" content="WebChatSales OS: An AI Operating System with autonomous AI staff (Abby, Brandon, Sable, Gruff, Trainer, Hunter, Closer, Scheduler, Cashier) delivering sales & service 24/7." />
+  <meta name="theme-color" content="#0b3d91" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --blue:#0b3d91;            /* Detroit Lions-inspired blue */
+      --blue-dark:#092e6d;
+      --green:#00c853;           /* success accent */
+      --bg:#0d1117;              /* dark base */
+      --bg2:#0f1725;
+      --card:#111827;
+      --muted:#94a3b8;
+      --ring:rgba(59,130,246,.45);
+      --shadow:0 18px 40px rgba(0,0,0,.35);
+      --radius:20px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial;
+      background: radial-gradient(1200px 600px at 85% -10%, #103064 0%, transparent 60%),
+                  radial-gradient(900px 500px at -10% 10%, #0a1f42 0%, transparent 60%),
+                  linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+      color:#e6edf3; line-height:1.6;
+    }
+    a{color:#cde3ff; text-decoration:none}
+    a:hover{opacity:.9}
+    .wrap{max-width:1200px; margin:0 auto; padding:0 20px}
+
+    /* Header */
+    header{position:sticky; top:0; z-index:50; backdrop-filter: blur(10px);
+      background:linear-gradient(180deg, rgba(13,17,23,.85), rgba(13,17,23,.55)); border-bottom:1px solid rgba(255,255,255,.06)}
+    .nav{display:flex; align-items:center; justify-content:space-between; padding:14px 0}
+    .brand{display:flex; align-items:center; gap:12px; font-weight:800; letter-spacing:.4px}
+    .logo{width:34px; height:34px; display:grid; place-items:center; border-radius:12px; background:linear-gradient(135deg, var(--blue), #5fa8ff); box-shadow:0 6px 16px rgba(11,61,145,.35)}
+    .logo svg{width:22px; height:22px}
+    nav ul{display:flex; gap:18px; list-style:none; padding:0; margin:0}
+    nav a{padding:8px 10px; border-radius:10px}
+    nav a:hover{background:rgba(255,255,255,.05)}
+    .cta{display:flex; gap:10px}
+    .btn{padding:10px 14px; border-radius:12px; border:1px solid rgba(255,255,255,.14); background:#101826; color:#fff; font-weight:600; box-shadow:var(--shadow); cursor:pointer}
+    .btn-primary{background:linear-gradient(135deg, var(--blue), #3b82f6); border-color:transparent}
+    .btn-ghost{background:transparent}
+
+    /* Hero */
+    .hero{padding:72px 0 40px; position:relative; overflow:hidden}
+    .hero-grid{display:grid; grid-template-columns:1.2fr .8fr; gap:30px}
+    .eyebrow{color:var(--muted); font-weight:600; letter-spacing:.18em; text-transform:uppercase}
+    h1{font-size: clamp(34px, 5vw, 56px); line-height:1.05; margin:12px 0 12px}
+    .tag{display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border:1px solid rgba(255,255,255,.12); border-radius:999px; color:#b7c5e0; font-size:14px}
+    .grid-cards{display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; margin-top:18px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.08); border-radius:var(--radius); padding:16px; box-shadow:var(--shadow)}
+    .card h4{margin:0 0 6px}
+
+    /* Sections */
+    section{padding:72px 0}
+    h2{font-size: clamp(26px, 3.6vw, 40px); margin:0 0 8px}
+    .sub{color:#b9c6d5; margin:0 0 24px}
+    .pill{display:inline-block; padding:6px 10px; border:1px solid rgba(255,255,255,.12); border-radius:999px; color:#b7c5e0; font-size:12px; letter-spacing:.14em; text-transform:uppercase}
+
+    /* Flow */
+    .flow{display:grid; grid-template-columns:repeat(5,1fr); gap:14px}
+    .step{background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.08); border-radius:16px; padding:14px}
+    .step .k{font-weight:800; font-size:18px; color:#d1e3ff}
+    .step .t{font-size:12px; color:#8fa3be}
+
+    /* Staff grid */
+    .staff{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+    .agent{background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.08); border-radius:18px; padding:16px; position:relative}
+    .agent h4{margin:0 0 6px}
+    .badge{position:absolute; top:12px; right:12px; font-size:11px; padding:6px 8px; border:1px solid rgba(255,255,255,.12); border-radius:999px; color:#9fc2ff}
+    .agent p{margin:0; color:#c9d6e7}
+    .chips{margin-top:10px; display:flex; gap:8px; flex-wrap:wrap}
+    .chip{font-size:11px; padding:6px 8px; border-radius:999px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1)}
+
+    /* Demo */
+    .demo{display:grid; grid-template-columns:1.1fr .9fr; gap:20px}
+    .panel{background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.08); border-radius:18px; padding:16px}
+
+    /* Footer */
+    footer{padding:36px 0; border-top:1px solid rgba(255,255,255,.08); color:#9bb0c8}
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero-grid, .demo{grid-template-columns:1fr}
+      .grid-cards{grid-template-columns:1fr 1fr}
+      .flow{grid-template-columns:1fr 1fr;}
+      .staff{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width: 640px){
+      nav ul{display:none}
+      .grid-cards{grid-template-columns:1fr}
+      .flow{grid-template-columns:1fr}
+      .staff{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">
+          <!-- Shield/brain mark -->
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M12 2l7 3v6c0 5.25-3.31 9.34-7 10-3.69-.66-7-4.75-7-10V5l7-3z" fill="url(#g)"/>
+            <defs>
+              <linearGradient id="g" x1="0" y1="0" x2="24" y2="24">
+                <stop stop-color="#cde3ff"/>
+                <stop offset="1" stop-color="#6aa8ff"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span>WebChatSales</span>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#os">OS</a></li>
+          <li><a href="#operations">Operations</a></li>
+          <li><a href="#staff">Staff</a></li>
+          <li><a href="#demo">Demo</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="cta">
+        <button class="btn btn-ghost" id="rateBtn">Ask Abby for today’s rate</button>
+        <a class="btn btn-primary" href="#demo">See Live Demo</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">AI Operating System</span>
+          <h1>Sales & Service While You Sleep™</h1>
+          <p class="sub">WebChatSales OS is an autonomous AI Operating System that runs your sales and customer service 24/7 — orchestrated by specialized AI staff that qualify, schedule, and close.</p>
+          <div class="tag">Runs itself • Detroit-built • Fortune‑500 polish</div>
+          <div class="grid-cards">
+            <div class="card"><h4>Plug‑and‑Go</h4><p>Drop‑in widget + instant CRM handoff (HubSpot/Salesforce ready).</p></div>
+            <div class="card"><h4>Context Memory</h4><p>Every chat → CRM → follow‑ups with zero drift or loss.</p></div>
+            <div class="card"><h4>Outcome‑Driven</h4><p>Books demos, takes payments, and escalates hot leads.</p></div>
+          </div>
+        </div>
+        <div class="panel" style="align-self:start">
+          <h3 style="margin:4px 0 8px">Abby • Frontline Assistant</h3>
+          <p style="margin:0 0 12px;color:#b9c6d5">“Welcome! I can answer questions, show a demo, or book a call.”</p>
+          <div class="card" style="padding:14px">
+            <div style="display:flex; gap:10px; align-items:center">
+              <div style="width:38px; height:38px; border-radius:50%; background:linear-gradient(135deg,#6aa8ff,#a0c7ff); display:grid; place-items:center; font-weight:800; color:#0c244b">A</div>
+              <div>
+                <div style="font-weight:700">Abby</div>
+                <div style="font-size:12px; color:#8ea6c2">AI Concierge</div>
+              </div>
+            </div>
+            <div style="margin-top:12px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.08); border-radius:14px; padding:12px">“Sales & Service While You Sleep isn’t a slogan — it’s our operating model.”</div>
+            <div style="display:flex; gap:10px; margin-top:12px">
+              <a class="btn btn-primary" href="#demo">Open Demo</a>
+              <button class="btn" id="bookBtn">Book 15‑min Triage</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OS -->
+    <section id="os">
+      <div class="wrap">
+        <span class="pill">The OS</span>
+        <h2>How the WebChatSales OS orchestrates outcomes</h2>
+        <p class="sub">Signal in → route → act → verify → learn. Every step leaves an audit trail and improves the next one.</p>
+        <div class="grid-cards">
+          <div class="card"><h4>Capture</h4><p>Widget, SMS, email, QR, and inbound calls unify into one queue.</p></div>
+          <div class="card"><h4>Enrich</h4><p>Resolve identity, intent, and urgency with first‑party + public data.</p></div>
+          <div class="card"><h4>Decide</h4><p>Policy‑driven routing to the right agent (closer, scheduler, cashier).</p></div>
+          <div class="card"><h4>Act</h4><p>Book, bill, or escalate. Zero‑click handoff to your CRM and calendar.</p></div>
+          <div class="card"><h4>Confirm</h4><p>Send receipts, calendar invites, and satisfaction checks instantly.</p></div>
+          <div class="card"><h4>Learn</h4><p>Feedback loops retrain prompts, FAQs, and playbooks with no drift.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OPERATIONS -->
+    <section id="operations">
+      <div class="wrap">
+        <span class="pill">Operations</span>
+        <h2>Runbook: from stranger → scheduled → paid</h2>
+        <p class="sub">A clear, auditable pipeline you can show to investors and customers.</p>
+        <div class="flow">
+          <div class="step"><div class="k">1 • Attract</div><div class="t">Ads, QR, socials, search</div></div>
+          <div class="step"><div class="k">2 • Engage</div><div class="t">Abby greets, qualifies, answers</div></div>
+          <div class="step"><div class="k">3 • Route</div><div class="t">Hot → Closer • Ready → Scheduler • Buy → Cashier</div></div>
+          <div class="step"><div class="k">4 • Execute</div><div class="t">Book demo, take payment, confirm</div></div>
+          <div class="step"><div class="k">5 • Log</div><div class="t">CRM notes, tasks, analytics</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAFF -->
+    <section id="staff">
+      <div class="wrap">
+        <span class="pill">AI Staff</span>
+        <h2>The autonomous staff that powers WCS</h2>
+        <p class="sub">Specialized roles keep the machine simple, fast, and accountable.</p>
+        <div class="staff">
+          <div class="agent"><span class="badge">Frontline</span><h4>Abby — Concierge</h4><p>Answers, qualifies, and guides. Keeps tone human.</p><div class="chips"><span class="chip">FAQ</span><span class="chip">Qualification</span><span class="chip">Handoff</span></div></div>
+          <div class="agent"><span class="badge">Forecast</span><h4>Brandon — Strategist</h4><p>Predicts pipeline, recommends next best action and spend.</p><div class="chips"><span class="chip">Forecast</span><span class="chip">Attribution</span></div></div>
+          <div class="agent"><span class="badge">Sentiment</span><h4>Sable — Emotional Fidelity</h4><p>Detects tone, flags risk, adjusts copy to reduce churn.</p><div class="chips"><span class="chip">Tone</span><span class="chip">Alerts</span></div></div>
+          <div class="agent"><span class="badge">Security</span><h4>Gruff — Guardian</h4><p>Monitors abuse, blocks exploits, enforces policy.</p><div class="chips"><span class="chip">WAF</span><span class="chip">Audit</span></div></div>
+          <div class="agent"><span class="badge">Enablement</span><h4>Trainer — Coach</h4><p>Updates FAQs, playbooks, and learning from outcomes.</p><div class="chips"><span class="chip">Docs</span><span class="chip">Playbooks</span></div></div>
+          <div class="agent"><span class="badge">Prospecting</span><h4>Hunter — Outbound</h4><p>Daily outreach via email/SMS with offer tests.</p><div class="chips"><span class="chip">Sequences</span><span class="chip">A/B tests</span></div></div>
+          <div class="agent"><span class="badge">Revenue</span><h4>Closer — Conversion</h4><p>Handles objections, closes trials, moves to paid.</p><div class="chips"><span class="chip">Objections</span><span class="chip">Offers</span></div></div>
+          <div class="agent"><span class="badge">Calendar</span><h4>Scheduler — Bookings</h4><p>Finds slots, sends invites, reminders, reschedules.</p><div class="chips"><span class="chip">Calendars</span><span class="chip">Reminders</span></div></div>
+          <div class="agent"><span class="badge">Payments</span><h4>Cashier — Checkout</h4><p>Routes to Square/Stripe, confirms receipts, logs MRR.</p><div class="chips"><span class="chip">Square</span><span class="chip">Stripe</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEMO -->
+    <section id="demo">
+      <div class="wrap demo">
+        <div class="panel">
+          <h2>Live Demo</h2>
+          <p class="sub">Open the demo to see Abby qualify, schedule, and hand off to CRM in under 90 seconds.</p>
+          <a class="btn btn-primary" id="demoLink" href="#" rel="noopener">Open Demo</a>
+          <p style="color:#9db3cf; font-size:14px; margin-top:12px">Tip: share this link in investor meetings — it boots fast on mobile.</p>
+        </div>
+        <div class="panel">
+          <h3 style="margin:0 0 8px">Why it works</h3>
+          <ul style="margin:0 0 8px 18px; padding:0">
+            <li>Single source of truth: chat → CRM → analytics.</li>
+            <li>No drift: locked prompts + runbooks + audit trails.</li>
+            <li>Outcome focus: demos booked and payments captured.</li>
+          </ul>
+          <div class="card"><strong>Security:</strong> Gruff enforces rate limits and input sanitation. PCI stays with your processor.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="wrap">
+        <span class="pill">Contact</span>
+        <h2>Let’s triage in 15 minutes</h2>
+        <p class="sub">Tell us your stack, your ICP, and your current bottleneck. We’ll show the fastest path to booked revenue.</p>
+        <form id="contactForm" class="panel" onsubmit="return false">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px">
+            <input required placeholder="Name" style="padding:12px; border-radius:12px; border:1px solid rgba(255,255,255,.1); background:#0f1725; color:#e6edf3"/>
+            <input required type="email" placeholder="Email" style="padding:12px; border-radius:12px; border:1px solid rgba(255,255,255,.1); background:#0f1725; color:#e6edf3"/>
+            <input placeholder="Company / URL" style="grid-column:span 2; padding:12px; border-radius:12px; border:1px solid rgba(255,255,255,.1); background:#0f1725; color:#e6edf3"/>
+            <textarea placeholder="What problem are we solving?" rows="4" style="grid-column:span 2; padding:12px; border-radius:12px; border:1px solid rgba(255,255,255,.1); background:#0f1725; color:#e6edf3"></textarea>
+          </div>
+          <div style="display:flex; gap:10px; margin-top:12px">
+            <button class="btn btn-primary" id="sendBtn">Request Triage</button>
+            <button class="btn" id="rateAlt">Ask Abby for today’s rate</button>
+          </div>
+          <div id="msg" style="margin-top:10px; color:#9bd6a8; display:none">Request sent — we’ll reply shortly.</div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap" style="display:flex; flex-wrap:wrap; align-items:center; gap:12px; justify-content:space-between">
+      <div>© <span id="yr"></span> WebChatSales • Sales & Service While You Sleep™</div>
+      <div style="display:flex; gap:12px">
+        <a href="#os">OS</a>
+        <a href="#operations">Operations</a>
+        <a href="#staff">Staff</a>
+        <a href="#demo">Demo</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Dynamic year
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    // Smooth anchor scroll (native behavior is fine in modern browsers, but add focus for a11y)
+    for (const link of document.querySelectorAll('a[href^="#"]')){
+      link.addEventListener('click', (e)=>{
+        const id = link.getAttribute('href').slice(1);
+        if(!id) return;
+        const el = document.getElementById(id);
+        if(el){
+          e.preventDefault();
+          el.scrollIntoView({behavior:'smooth', block:'start'});
+          el.setAttribute('tabindex','-1');
+          el.focus({preventScroll:true});
+        }
+      });
+    }
+
+    // "Ask Abby for today’s rate" — no hardcoded pricing
+    const rateEmail = 'info@webchatsales.com'; // locked per brand ritual
+    function askRate(){
+      const subject = encodeURIComponent('Requesting today\'s rate — WebChatSales');
+      const body = encodeURIComponent('Hi Abby,\n\nPlease share today\'s rate and a 15‑minute triage slot.\n\n— ');
+      window.location.href = `mailto:${rateEmail}?subject=${subject}&body=${body}`;
+    }
+    document.getElementById('rateBtn').addEventListener('click', askRate);
+    document.getElementById('rateAlt').addEventListener('click', askRate);
+
+    // Demo link (replace with your live demo URL when ready)
+    document.getElementById('demoLink').addEventListener('click', (e)=>{
+      e.preventDefault();
+      const url = 'https://example.com/demo'; // TODO: insert live demo URL
+      window.open(url, '_blank', 'noopener');
+    });
+
+    // Book 15-min (opens calendar or mailto fallback)
+    document.getElementById('bookBtn').addEventListener('click', ()=>{
+      const cal = 'https://example.com/book'; // TODO: replace with Calendly or booking link
+      window.open(cal, '_blank', 'noopener');
+    });
+
+    // Fake form submit — replace with your backend endpoint when wired
+    document.getElementById('sendBtn').addEventListener('click', ()=>{
+      const m = document.getElementById('msg');
+      m.style.display = 'block';
+      setTimeout(()=>{ m.style.display = 'none'; }, 3500);
+    });
+  </script>
+</body>
+</html>
